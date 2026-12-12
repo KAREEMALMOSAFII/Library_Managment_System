@@ -22,6 +22,8 @@ Java 17, Spring Boot 3.2, Spring Security with JWT, Spring Data JPA, PostgreSQL,
 
 ## API
 
+Interactive documentation (Swagger UI) is served at `/swagger-ui.html` and the OpenAPI document at `/v3/api-docs`, both without a token.
+
 | Method | Path | Purpose |
 | --- | --- | --- |
 | `POST` | `/api/Auth/Register/patron` | Register a patron, returns a token |
@@ -95,3 +97,7 @@ src/main/java/LibraryManagementSystem/
     └── Validator/, annotation/ request and password validation
 src/test/                       unit tests for the book and patron services
 ```
+
+## Tests
+
+`mvn verify` runs the Mockito unit tests for the book and patron services, then an HTTP integration suite (`LibraryApiIT`: register, login, token required, create and list books). The integration suite needs PostgreSQL, Redis and the variables from `.env.example`; CI starts both databases as service containers, and without `JWT_SECRET_KEY` set those tests are skipped.
