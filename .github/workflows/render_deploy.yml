@@ -1,12 +1,13 @@
-name: Render Spring Hook example
+name: Deploy to Render
 
-
+# Triggers a Render deploy through its deploy hook.
+# Add the hook URL as a repository secret named RENDER_LMS_HOOK.
 on:
- workflow_dispatch:
+  workflow_dispatch:
 
 jobs:
- deploy-app:
-  runs-on: ubuntu-latest
-  steps:
-  - run: curl ${{RENDER_LMS_HOOK}}
-  
+  deploy-app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the Render deploy hook
+        run: curl --fail --silent --show-error "${{ secrets.RENDER_LMS_HOOK }}"
