@@ -42,7 +42,7 @@ public class SecurityConfiguration {
                      req
 
 
-                              .requestMatchers("/api/Auth/**").permitAll()
+                              .requestMatchers("/api/Auth/**", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 
                             .anyRequest().authenticated()
 
