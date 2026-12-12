@@ -50,6 +50,9 @@ public class JwtService {
                 .builder()
                 .setClaims(extraClaims)
                 .setSubject(userDetails.getUsername())
+                // Unique id: two tokens issued for the same user in the same second must still differ,
+                // because tokens are stored with a unique constraint.
+                .setId(java.util.UUID.randomUUID().toString())
                 .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(new Date(System.currentTimeMillis() +1000*24*60*10000))
                 .signWith(getSignInKey(), SignatureAlgorithm.HS256)
